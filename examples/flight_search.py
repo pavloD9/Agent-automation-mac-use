@@ -10,15 +10,17 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import asyncio
 
 from langchain_anthropic import ChatAnthropic
+from langchain_openai import ChatOpenAI
 
 from src.agent.service import AgentService
 from src.controller.service import ControllerService
 
-task = 'Go to kayak.com and find a flight from Zürich to Tokyo on 2024-12-25 for 2 people one way.'
+task = 'Go to kayak.com and find a one-way flight from Zürich to San Francisco on 12 January 2025.'
 controller = ControllerService()
-model = ChatAnthropic(
-	model_name='claude-3-5-sonnet-20240620', timeout=25, stop=None, temperature=0.3
-)
+# model = ChatAnthropic(
+# 	model_name='claude-3-5-sonnet-20240620', timeout=25, stop=None, temperature=0.3
+# )
+model = ChatOpenAI(model='gpt-4o')
 agent = AgentService(task, model, controller, use_vision=True)
 
 
